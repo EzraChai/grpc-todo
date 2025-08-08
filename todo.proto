@@ -1,0 +1,23 @@
+syntax="proto3";
+
+package todo;
+
+option go_package = "github.com/ezrachai/grpc-todo";
+
+
+service TodoService {
+    rpc createTodo(TodoItem) returns (TodoItem);
+    rpc readTodos(void) returns (TodoItems);
+    rpc readTodosStream(void) returns (stream TodoItem);
+}
+
+message void { }
+
+message TodoItem {
+    string id = 1;
+    string title = 2;
+}
+
+message TodoItems {
+    repeated TodoItem items = 1;
+}
